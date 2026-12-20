@@ -1,41 +1,21 @@
 
 
-let scoreRightElementDisplay = document.getElementById("current-scoreRight");
+const displays = {
+  home: document.getElementById("current-scoreLeft"),
+  guest: document.getElementById("current-scoreRight"),
+};
+const scores = { home: 0, guest: 0 };
 
-let scoreLeftElementDisplay = document.getElementById("current-scoreLeft");
-
-
-let currentScoreRight = 0;
-let currentScoreLeft = 0;
-
-// adding score to the left
-
-function add1scoreLeft(){
-  scoreLeftElementDisplay.textContent = currentScoreLeft +=1;
-}
-function add2scoreLeft(){
-  scoreLeftElementDisplay.textContent = currentScoreLeft +=2;
-}
-function add3scoreLeft(){
-  scoreLeftElementDisplay.textContent = currentScoreLeft +=3;
+function setScore(team, score) {
+  scores[team] = score;
+  displays[team].textContent = score;
 }
 
-//adding score to the right
-
-function add1scoreRight(){
-  scoreRightElementDisplay.textContent = currentScoreRight +=1;
-}
-function add2scoreRight(){
-  scoreRightElementDisplay.textContent = currentScoreRight +=2;
+function addPoints(team, points) {
+  setScore(team, scores[team] + points);
 }
 
-function add3scoreRight(){
-  scoreRightElementDisplay.textContent = currentScoreRight +=3;
-}
-
-function clearScores(){
-  scoreLeftElementDisplay.textContent = 0;
-  scoreRightElementDisplay.textContent = 0;
-  currentScoreRight = 0;
-  currentScoreLeft = 0;
+function clearScores() {
+  setScore("home", 0);
+  setScore("guest", 0);
 }
